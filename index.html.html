@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dream Abroad – Kathmandu, Nepal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script crossorigin src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    :root {
+      --sky:#0ea5e9; --ink:#0f172a; --muted:#475569; --card:#fff;
+    }
+    *{box-sizing:border-box;}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--ink);
+      background:url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=2000&q=80") center/cover fixed no-repeat;
+    }
+    .wash{min-height:100vh;background:rgba(255,255,255,0.85);backdrop-filter:blur(4px);}
+    .container{max-width:1100px;margin:0 auto;padding:24px;}
+    nav{position:sticky;top:0;background:rgba(255,255,255,0.9);border-bottom:1px solid #e5e7eb;
+        display:flex;align-items:center;justify-content:space-between;padding:12px 24px;z-index:10;}
+    .brand{display:flex;gap:10px;align-items:center;font-weight:700;}
+    .badge{font-size:12px;color:#334155;}
+    .btn{background:var(--sky);color:#fff;padding:8px 14px;border-radius:12px;border:none;cursor:pointer;font-weight:600;}
+    h1,h2,h3{margin:0 0 8px;}
+    .lead{color:var(--muted);margin-bottom:16px;}
+    .grid{display:grid;gap:16px;}
+    @media(min-width:768px){.grid-2{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:repeat(3,1fr)}}
+    .card{background:var(--card);border-radius:18px;box-shadow:0 10px 24px rgba(2,6,23,.08);padding:18px;}
+    .pill{display:inline-block;background:#e0f2fe;color:#0369a1;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;}
+    .input,.select,.textarea{width:100%;padding:10px 12px;border:1px solid #e5e7eb;border-radius:10px;font:inherit;}
+    .textarea{min-height:110px;resize:vertical;}
+    footer{border-top:1px solid #e5e7eb;text-align:center;padding:16px;color:#64748b;margin-top:24px;}
+    .row{display:flex;gap:8px;align-items:center;color:#334155;}
+  </style>
+</head>
+<body>
+  <div class="wash">
+    <nav>
+      <div class="brand">
+        <span style="display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:#0284c7;color:#fff;">🌍</span>
+        <span>Dream Abroad</span>
+        <span class="badge">(Kathmandu, Nepal)</span>
+      </div>
+      <a href="#contact"><button class="btn">Free Consult</button></a>
+    </nav>
+
+    <div id="root" class="container"></div>
+
+    <footer>
+      © <span id="year"></span> Dream Abroad Consultancy • Owner Narayan Adhikari | 📞 +977 9851347647
+    </footer>
+  </div>
+
+  <script type="text/babel">
+    const { useState } = React;
+    const Card = ({emoji,title,desc})=>(
+      <div className="card">
+        <div style={{fontWeight:700,color:'#0369a1',display:'flex',alignItems:'center',marginBottom:6}}>
+          <span style={{marginRight:8}}>{emoji}</span>{title}
+        </div>
+        <div style={{color:'#475569',fontSize:14}}>{desc}</div>
+      </div>
+    );
+
+    function App(){
+      const [role,setRole]=useState("");
+      const [loggedIn,setLoggedIn]=useState(false);
+      const [form,setForm]=useState({name:"",email:"",phone:"",destination:"",message:""});
+      const handleLogin=e=>{e.preventDefault();if(!role)return alert("Please select a role");setLoggedIn(true)};
+      const handleChange=(k,v)=>setForm(s=>({...s,[k]:v}));
+      const handleSubmit=e=>{e.preventDefault();alert("Thank you! We will contact you soon.")};
+
+      return (
+        <section>
+          <div className="grid grid-2" style={{alignItems:'start',marginTop:18}}>
+            <div>
+              <span className="pill">Founder-Managed • One Contact</span>
+              <h1 style={{fontSize:32,marginTop:12}}>Study • Test Prep • Language • Visa</h1>
+              <p className="lead">Guidance for IELTS, SAT, Japanese & Korean languages,
+                applications and visas — personally managed by Narayan Adhikari.</p>
+
+              {!loggedIn ? (
+                <div className="card" style={{maxWidth:420}}>
+                  <h3>Login Portal</h3>
+                  <p className="lead" style={{marginTop:0}}>Choose your role and sign in.</p>
+                  <select className="select" value={role} onChange={e=>setRole(e.target.value)}>
+                    <option value="">Select Role</option>
+                    <option value="manager">Manager</option>
+                    <option value="teacher">Teacher</option>
+                    <option value="student">Student</option>
+                  </select>
+                  <div style={{height:10}}></div>
+                  <button className="btn" onClick={handleLogin} style={{width:'100%'}}>Login</button>
+                </div>
+              ):(
+                <div className="card" style={{maxWidth:520}}>
+                  <h3>Welcome {role.charAt(0).toUpperCase()+role.slice(1)}!</h3>
+                  <p className="lead" style={{marginTop:0}}>You’re now logged in. Dashboard features will appear here later.</p>
+                </div>
+              )}
+            </div>
+
+            <div className="grid grid-2">
+              <Card emoji="🎓" title="IELTS Coaching" desc="From basics to Band 7+. Includes practice tests and feedback."/>
+              <Card emoji="🧮" title="SAT Prep" desc="Math + Reading/Writing strategies with timed drills."/>
+              <Card emoji="🗾" title="Japanese Language" desc="JLPT-focused lessons with practical speaking."/>
+              <Card emoji="🇰🇷" title="Korean Language" desc="TOPIK-oriented course with conversation focus."/>
+              <Card emoji="📝" title="Application Process" desc="SOP/LOR help, deadlines and scholarships."/>
+              <Card emoji="🛂" title="Visa Guidance" desc="Checklists, mock interviews and file preparation."/>
+            </div>
+          </div>
+
+          <div id="contact" className="card" style={{marginTop:24}}>
+            <h3 style={{color:'#0369a1'}}>Contact Dream Abroad</h3>
+            <p className="lead" style={{marginTop:0}}>Managed directly from Kathmandu, Nepal.</p>
+            <form onSubmit={handleSubmit} className="grid grid-2">
+              <input className="input" placeholder="Full Name" required
+                     value={form.name} onChange={e=>handleChange('name',e.target.value)}/>
+              <input className="input" placeholder="Email" type="email"
+                     value={form.email} onChange={e=>handleChange('email',e.target.value)}/>
+              <input className="input" placeholder="Phone (+977 ...)" 
+                     value={form.phone} onChange={e=>handleChange('phone',e.target.value)}/>
+              <input className="input" placeholder="Destination (e.g., Canada)"
+                     value={form.destination} onChange={e=>handleChange('destination',e.target.value)}/>
+              <textarea className="textarea" placeholder="Your message or plan"
+                        value={form.message} onChange={e=>handleChange('message',e.target.value)}></textarea>
+              <button className="btn" type="submit">Submit</button>
+            </form>
+            <div style={{marginTop:12}}>
+              <div className="row">📞 <span>+977 9851347647 (Narayan Adhikari)</span></div>
+              <div className="row">✉️ <span>info@dreamabroad.com</span></div>
+              <div className="row">📍 <span>Kathmandu, Nepal</span></div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+  </script>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
+
